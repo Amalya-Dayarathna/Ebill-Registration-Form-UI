@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLT E-Bill Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-section">
+            <div class="brand-logo">
+                <img src="images/SLTMobitel Logo.png" alt="SLT Mobitel" class="logo">
+            </div>
+            
+            <div class="form-card">
+                <div class="form-header">
+                    <h1>E-Bill Registration</h1>
+                    <p>Register for digital billing in seconds</p>
+                </div>
+                
+                <form id="registrationForm" novalidate>
+                    <div class="input-group-modern">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" class="form-control-modern" id="telephone" pattern="[0-9]{10}" required placeholder=" ">
+                        <label class="floating-label">Telephone Number</label>
+                        <div class="invalid-feedback">Please enter a valid 10-digit telephone number.</div>
+                    </div>
+
+                    <div class="input-group-modern">
+                        <i class="fas fa-id-card input-icon"></i>
+                        <input type="text" class="form-control-modern" id="account" pattern="[0-9]{8,12}" required placeholder=" ">
+                        <label class="floating-label">Account Number</label>
+                        <div class="invalid-feedback">Please enter a valid account number (8-12 digits).</div>
+                    </div>
+
+                    <div class="input-group-modern">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="form-control-modern" id="nic" pattern="([0-9]{9}[vVxX])|([0-9]{12})" required placeholder=" ">
+                        <label class="floating-label">NIC</label>
+                        <div class="invalid-feedback">Please enter a valid NIC (9 digits + V/X or 12 digits).</div>
+                    </div>
+
+                    <div class="input-group-modern">
+                        <i class="fas fa-mobile-alt input-icon"></i>
+                        <input type="tel" class="form-control-modern" id="mobile" pattern="07[0-9]{8}" required placeholder=" ">
+                        <label class="floating-label">Mobile Number</label>
+                        <button class="otp-btn" type="button" id="sendMobileOTP">Send OTP</button>
+                        <div class="invalid-feedback">Please enter a valid mobile number (07xxxxxxxx).</div>
+                        <small class="text-success verified-text" id="mobileVerified" style="display: none;"><i class="fas fa-check-circle"></i> Mobile verified</small>
+                    </div>
+
+                    <div class="input-group-modern">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" class="form-control-modern" id="email" required placeholder=" ">
+                        <label class="floating-label">Email Address</label>
+                        <button class="otp-btn" type="button" id="sendEmailOTP">Send OTP</button>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                        <small class="text-success verified-text" id="emailVerified" style="display: none;"><i class="fas fa-check-circle"></i> Email verified</small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Register Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <svg class="network-overlay" viewBox="0 0 400 600">
+                <g class="network-lines">
+                    <line x1="30" y1="50" x2="120" y2="80" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="120" y1="80" x2="200" y2="140" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="200" y1="140" x2="350" y2="90" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="350" y1="90" x2="380" y2="180" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="50" y1="200" x2="180" y2="250" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="180" y1="250" x2="300" y2="220" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="300" y1="220" x2="370" y2="280" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="80" y1="320" x2="160" y2="380" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="160" y1="380" x2="280" y2="350" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="280" y1="350" x2="340" y2="420" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="40" y1="480" x2="140" y2="520" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="140" y1="520" x2="250" y2="480" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="250" y1="480" x2="360" y2="540" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="120" y1="80" x2="50" y2="200" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="200" y1="140" x2="180" y2="250" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="300" y1="220" x2="160" y2="380" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="380" y1="180" x2="370" y2="280" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="30" y1="50" x2="350" y2="90" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="80" y1="320" x2="340" y2="420" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="40" y1="480" x2="280" y2="350" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="370" y1="280" x2="140" y2="520" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <line x1="50" y1="200" x2="360" y2="540" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                </g>
+                <g class="network-nodes">
+                    <circle cx="30" cy="50" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="120" cy="80" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="200" cy="140" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="350" cy="90" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="380" cy="180" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="50" cy="200" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="180" cy="250" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="300" cy="220" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="370" cy="280" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="80" cy="320" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="160" cy="380" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="280" cy="350" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="340" cy="420" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="40" cy="480" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="140" cy="520" r="4" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="250" cy="480" r="3" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="360" cy="540" r="3" fill="rgba(255,255,255,0.7)"/>
+                </g>
+            </svg>
+            <div class="info-content">
+                <h2>Go Digital with SLT</h2>
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Instant Access</h4>
+                        <p>Get your bills instantly via email</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <h4>Eco-Friendly</h4>
+                        <p>Save paper, save the environment</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Secure & Safe</h4>
+                        <p>Your data is protected with us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile OTP Modal -->
+    <div class="modal fade" id="mobileOTPModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Mobile OTP Verification</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">Enter the 6-digit OTP sent to your mobile:</p>
+                    <input type="text" class="form-control text-center" id="mobileOTP" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+                    <div class="invalid-feedback">Please enter a valid 6-digit OTP.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" id="resendMobileOTP">Resend</button>
+                    <button type="button" class="btn btn-primary" id="verifyMobileOTP">Verify</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email OTP Modal -->
+    <div class="modal fade" id="emailOTPModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Email OTP Verification</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">Enter the 6-digit OTP sent to your email:</p>
+                    <input type="text" class="form-control text-center" id="emailOTP" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+                    <div class="invalid-feedback">Please enter a valid 6-digit OTP.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" id="resendEmailOTP">Resend</button>
+                    <button type="button" class="btn btn-primary" id="verifyEmailOTP">Verify</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
