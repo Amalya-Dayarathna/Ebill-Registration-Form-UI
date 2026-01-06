@@ -68,6 +68,9 @@ body {
 .info-content {
     position: relative;
     z-index: 2;
+   
+    
+    
 }
 
 .brand-logo {
@@ -225,6 +228,24 @@ body {
     align-items: center;
     gap: 1rem;
     margin-bottom: 2rem;
+}
+
+.copyright {
+    margin-top: 4rem;
+}
+
+.info-footer {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    z-index: 3;
+    text-align: center;
+}
+
+.info-divider {
+    border-color: rgba(255,255,255,0.3);
+    
 }
 
 .feature i {
